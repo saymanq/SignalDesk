@@ -1,0 +1,385 @@
+Product Requirements Document (PRD)
+Product Name
+
+SignalDesk
+
+Tagline
+
+Investigate operational events through camera context in seconds.
+
+Problem
+
+Businesses with many cameras and transactions often struggle to quickly investigate suspicious events like refunds, voids, or device failures. Data exists in multiple systems and operators must manually search logs or video footage.
+
+Solution
+
+SignalDesk provides a single operational dashboard where events, cameras, and alerts are connected. Users can quickly detect incidents, view camera context, and resolve issues.
+
+Target User
+
+Store operations managers or loss prevention analysts who monitor store activity across multiple locations.
+
+Success Criteria
+
+The MVP is successful if it demonstrates:
+
+• full-stack thinking
+• operational dashboards
+• event-driven investigation workflows
+• camera/device monitoring
+• alert rule logic
+
+Tech Stack
+
+Keep it intentionally simple.
+
+Frontend + Backend
+
+Next.js 14 (App Router)
+
+TypeScript
+
+Styling
+
+TailwindCSS
+
+Data
+
+Seeded JSON files
+
+Video
+
+Mock video clips stored in /public/clips
+
+Deployment
+
+Vercel
+
+State
+
+React state only
+
+No external database.
+
+Seeded Data Structure
+
+Create /data folder.
+
+cameras.json
+[
+  {
+    "id": "cam-01",
+    "location": "Store #102",
+    "status": "online",
+    "lastHeartbeat": "2m ago",
+    "firmware": "1.2.3"
+  }
+]
+events.json
+[
+  {
+    "id": "evt-101",
+    "type": "refund",
+    "amount": 142,
+    "timestamp": "2026-03-11T14:00:00",
+    "cameraId": "cam-01",
+    "clip": "/clips/refund-demo.mp4",
+    "severity": "high",
+    "status": "open"
+  }
+]
+alerts.json
+[
+  {
+    "id": "rule-01",
+    "name": "Large Refund Alert",
+    "condition": "refund > 100",
+    "enabled": true
+  }
+]
+Core Product Features
+1. Operations Dashboard
+
+Purpose
+Quick overview of system state.
+
+UI Components
+
+Top Metrics Cards
+
+• Active Alerts
+• Cameras Offline
+• High-Severity Events Today
+• Open Incidents
+
+Charts
+
+• Event Types Breakdown
+• Event Timeline
+
+Recent Events Table
+
+Columns
+
+Event
+Location
+Time
+Severity
+Status
+
+2. Incident Feed
+
+Purpose
+Allow users to scan operational anomalies.
+
+Table Layout
+
+Columns
+
+Event Type
+Location
+Timestamp
+Amount
+Severity
+Status
+
+Filters
+
+• Event type
+• Severity
+• Status
+• Location
+
+Clicking row → Incident detail.
+
+3. Incident Detail Page
+
+Purpose
+Main investigation interface.
+
+Layout
+
+Left Side
+
+Event metadata
+
+Event type
+Timestamp
+Location
+Transaction amount
+Severity
+
+Middle
+
+Video player
+
+Displays associated clip.
+
+Right Side
+
+Camera info
+
+Camera ID
+Status
+Last heartbeat
+
+Bottom Section
+
+Investigation notes textarea
+
+Action buttons
+
+Mark Resolved
+Escalate
+Add Comment
+
+4. Device Health Page
+
+Purpose
+Monitor camera connectivity.
+
+Grid/Table
+
+Columns
+
+Camera ID
+Location
+Status
+Last heartbeat
+Firmware
+
+Status Colors
+
+Green → online
+Yellow → degraded
+Red → offline
+
+Click camera → device details modal.
+
+5. Alert Rules Page
+
+Purpose
+Define detection rules.
+
+Rules List
+
+Columns
+
+Rule Name
+Condition
+Status
+
+Example rules
+
+Refund > $100
+Camera offline > 5 minutes
+Void transactions > 3/hour
+
+Toggle enable/disable.
+
+Application Navigation
+
+Sidebar Navigation
+
+Dashboard
+Incidents
+Devices
+Alerts
+
+UI Layout
+Sidebar
+
+Logo
+Navigation links
+
+Top Bar
+
+Search
+Notifications
+User profile
+
+Page Map
+/
+Dashboard
+
+/incidents
+Incident Feed
+
+/incidents/[id]
+Incident Detail
+
+/devices
+Camera Health
+
+/alerts
+Rules
+User Stories
+Dashboard
+
+As an operations manager
+I want to quickly see critical alerts
+So that I can investigate issues immediately.
+
+Incident Investigation
+
+As a store analyst
+I want to click an event and view the related camera footage
+So that I can confirm what happened.
+
+Camera Monitoring
+
+As a technician
+I want to see which cameras are offline
+So that I can resolve device failures quickly.
+
+Alert Management
+
+As a security manager
+I want to define rules for suspicious events
+So that the system notifies me automatically.
+
+Interaction Details
+Incident Status Flow
+
+Open
+→ Investigating
+→ Resolved
+
+Severity Levels
+
+Low
+Medium
+High
+
+Visual Design
+
+Style inspiration
+
+Modern SaaS dashboard.
+
+Color palette
+
+Slate background
+White cards
+Blue accent
+
+Severity Colors
+
+Green → low
+Yellow → medium
+Red → high
+
+Example Seeded Events
+
+Refund > $100
+Void transaction
+Cash drawer open
+After-hours motion
+Camera offline
+Door forced open
+Long checkout time
+
+Video Clips
+
+Place sample videos in
+
+/public/clips
+
+Example
+
+refund-demo.mp4
+after-hours-motion.mp4
+door-alert.mp4
+
+Demo Data Quantity
+
+To look realistic.
+
+20 cameras
+5 store locations
+40 events
+5 alert rules
+
+What Makes This Impressive
+
+This MVP demonstrates:
+
+Full stack thinking
+Operational dashboards
+IoT device monitoring
+Event based systems
+Investigation workflows
+
+This aligns extremely closely with what Solink builds.
+
+Optional Small AI Feature (10 minute add-on)
+
+Add a button on incident page:
+
+"Generate Investigation Summary"
+
+Call an LLM and output something like:
+
+"Large refund of $142 occurred at 14:02 linked to camera cam-01. Footage shows customer dispute at checkout."
+
+This adds a modern AI touch without making the app an AI gimmick.
