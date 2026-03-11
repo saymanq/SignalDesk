@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rule-01",
+    "name": "Large Refund Alert",
+    "condition": "refund > 100",
+    "enabled": true
+  },
+  {
+    "id": "rule-02",
+    "name": "Camera Offline Alert",
+    "condition": "camera offline > 5m",
+    "enabled": true
+  },
+  {
+    "id": "rule-03",
+    "name": "Void Spike Alert",
+    "condition": "void transactions > 3/hour",
+    "enabled": true
+  },
+  {
+    "id": "rule-04",
+    "name": "After-Hours Motion",
+    "condition": "motion between 00:00-05:00",
+    "enabled": false
+  },
+  {
+    "id": "rule-05",
+    "name": "Door Force Detection",
+    "condition": "door forced open",
+    "enabled": true
+  }
+]
